@@ -80,6 +80,16 @@ STORES: list[Store] = [
         not_carried=frozenset({"orange-juice-175", "spaghetti-900g", "sugar-2kg"}),
     ),
     Store(
+        id="loblaws-jarvis",
+        name="Loblaws (Lower Jarvis)",
+        chain="Loblaws",
+        address="10 Lower Jarvis St, Toronto",
+        lat=43.6467, lng=-79.3688,
+        hours="7am – 10pm",
+        overall_mult=1.02,
+        category_mult={"produce": 1.00, "meat": 1.00},
+    ),
+    Store(
         id="loblaws-carlton",
         name="Loblaws (Maple Leaf Gardens)",
         chain="Loblaws",
