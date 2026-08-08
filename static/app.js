@@ -18,6 +18,17 @@ const state = {
 const CAP = 90;               // max chips/tiles shown before "refine" hint
 const catLabel = c => c === 'all' ? 'All' : c.replace('-', ' ');
 
+// Curated "popular items" shown on first load (before any search/filter),
+// spanning departments so the landing view feels useful, not just produce.
+const POPULAR = [
+  'milk-2pct-4l', 'eggs-dozen', 'bread-white', 'bananas-lb', 'chicken-breast-lb',
+  'ground-beef-lb', 'salmon-fillet-lb', 'rice-basmati-2kg', 'onions-3lb', 'potatoes-10lb',
+  'tomatoes-lb', 'apples-gala-lb', 'avocado-each', 'cheddar-400g', 'butter-454g',
+  'greek-yogurt-750g', 'paneer-340g', 'coffee-ground-300g', 'orange-juice-175', 'olive-oil-1l',
+  'spaghetti-900g', 'sugar-2kg', 'flour-ap-2.5kg', 'toor-dal', 'bacon-375g',
+  'frozen-pizza', 'laundry-detergent-2l', 'toilet-paper-12', 'shampoo-400ml', 'dish-soap-740ml',
+];
+
 async function api(path, opts) {
   const res = await fetch(API + path, opts);
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || res.statusText);
@@ -104,14 +115,22 @@ function wirePostal() {
 
 /* ------------------------------------------------------------ single item */
 function renderChips() {
-  const q = $('#productSearch').value;
-  const list = filterProducts(q, state.category);
-  const shown = list.slice(0, CAP);
+  const q = ($('#productSearch').value || '').trim();
+  const isDefault = !q && state.category === 'all';
   const box = $('#productChips');
 
-  $('#chipCount').textContent = list.length
-    ? `${list.length} item${list.length > 1 ? 's' : ''}${list.length > CAP ? ` — showing first ${CAP}, refine to see more` : ''}`
-    : '';
+  let list;
+  if (isDefault) {
+    const byId = id => state.products.find(p => p.id === id);
+    list = POPULAR.map(byId).filter(Boolean);
+    $('#chipCount').textContent = `⭐ Popular items — search or pick a department to browse all ${state.products.length}`;
+  } else {
+    list = filterProducts(q, state.category);
+    $('#chipCount').textContent = list.length
+      ? `${list.length} item${list.length > 1 ? 's' : ''}${list.length > CAP ? ` — showing first ${CAP}, refine to see more` : ''}`
+      : '';
+  }
+  const shown = list.slice(0, CAP);
 
   box.innerHTML = shown.map(p => `
     <button class="chip ${state.selectedProduct === p.id ? 'active' : ''}" data-id="${p.id}">
