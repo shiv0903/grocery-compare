@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="description" content="GroceryScout — compare grocery prices across Toronto stores near you and find the cheapest option.">
+  <title>GroceryScout — Compare grocery prices near you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orbs"><span class="orb orb-1"></span><span class="orb orb-2"></span></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark">🛒</span>
+        <div>
+          <div class="brand-name">Grocery<span class="grad">Scout</span></div>
+          <div class="brand-sub">Cheapest groceries near you · Toronto</div>
+        </div>
+      </div>
+      <div class="location">
+        <label for="postal">📍 Your postal code</label>
+        <div class="postal-row">
+          <input id="postal" type="text" value="M5E 0C5" maxlength="7" autocomplete="postal-code" spellcheck="false">
+          <button id="applyPostal" class="btn btn-ghost" type="button">Update</button>
+        </div>
+        <div id="postalNote" class="postal-note"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="dataBanner" class="data-banner" hidden></div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="single" role="tab">🔍 Compare one item</button>
+      <button class="tab" data-tab="basket" role="tab">🧺 Compare a basket</button>
+    </div>
+
+    <!-- SINGLE ITEM -->
+    <section id="tab-single" class="tab-panel">
+      <div class="search-row">
+        <input id="productSearch" type="text" placeholder="Search: milk, eggs, chicken, rice…" autocomplete="off">
+      </div>
+      <div id="productChips" class="chips"></div>
+      <div id="compareResult" class="result"></div>
+    </section>
+
+    <!-- BASKET -->
+    <section id="tab-basket" class="tab-panel" hidden>
+      <div class="basket-layout">
+        <div class="basket-catalog">
+          <h3 class="col-title">Add items</h3>
+          <div id="basketCatalog" class="catalog"></div>
+        </div>
+        <aside class="basket-side">
+          <h3 class="col-title">Your basket <span id="basketCount" class="pill">0</span></h3>
+          <div id="basketList" class="basket-list"></div>
+          <button id="compareBasket" class="btn btn-primary full" type="button" disabled>Compare across stores</button>
+          <button id="clearBasket" class="btn btn-ghost full" type="button">Clear</button>
+        </aside>
+      </div>
+      <div id="basketResult" class="result"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>Store names &amp; locations are real places near M5E 0C5. Prices are illustrative sample data for demonstration — not live store prices. Built with FastAPI + a pluggable price provider so a live feed can be dropped in.</p>
+    <p class="credit">A side project by <a href="https://www.linkedin.com/in/shiv-kant" target="_blank" rel="noopener">Shiv Kant Kumar</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
