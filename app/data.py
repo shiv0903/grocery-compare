@@ -46,7 +46,7 @@ STORES: list[Store] = [
         hours="Open 24 hours",
         overall_mult=1.20,
         category_mult={"produce": 1.15, "meat": 1.18, "pantry": 1.22},
-        not_carried=frozenset({"potatoes-10lb", "olive-oil-1l"}),
+        not_carried=frozenset({"potatoes-10lb", "olive-oil-1l", "salmon-fillet-lb", "shrimp-340g"}),
     ),
     Store(
         id="metro-front",
@@ -76,7 +76,7 @@ STORES: list[Store] = [
         lat=43.6488, lng=-79.3716,
         hours="Tue–Sat, closed Sun/Mon",
         overall_mult=1.00,
-        category_mult={"produce": 0.90, "meat": 0.95, "dairy": 1.05, "bakery": 0.92},
+        category_mult={"produce": 0.90, "meat": 0.95, "dairy": 1.05, "bakery": 0.92, "seafood": 0.90},
         not_carried=frozenset({"orange-juice-175", "spaghetti-900g", "sugar-2kg"}),
     ),
     Store(
@@ -97,7 +97,7 @@ STORES: list[Store] = [
         lat=43.6520, lng=-79.3540,
         hours="9am – 10pm",
         overall_mult=0.95,
-        category_mult={"produce": 0.85, "meat": 0.90, "pantry": 0.88, "dairy": 1.00},
+        category_mult={"produce": 0.85, "meat": 0.90, "pantry": 0.88, "dairy": 1.00, "seafood": 0.88},
     ),
     Store(
         id="nofrills-church",
@@ -164,6 +164,18 @@ PRODUCTS: list[Product] = [
     Product("sugar-2kg", "Granulated Sugar", "pantry", "2 kg", "🍬", 3.99),
     Product("orange-juice-175", "Orange Juice", "beverages", "1.75 L", "🧃", 4.99),
     Product("coffee-ground-300g", "Ground Coffee", "beverages", "300 g", "☕", 8.99),
+    # Seafood
+    Product("salmon-fillet-lb", "Atlantic Salmon", "seafood", "per lb", "🐟", 12.99),
+    Product("shrimp-340g", "Frozen Shrimp", "seafood", "340 g", "🦐", 11.99),
+    # More dairy / meat / produce / pantry
+    Product("yogurt-greek-750g", "Greek Yogurt", "dairy", "750 g", "🥣", 4.99),
+    Product("chicken-thighs-lb", "Chicken Thighs", "meat", "per lb", "🍖", 4.49),
+    Product("avocado-each", "Avocado", "produce", "each", "🥑", 1.49),
+    Product("spinach-142g", "Baby Spinach", "produce", "142 g box", "🥬", 3.99),
+    Product("carrots-2lb", "Carrots", "produce", "2 lb bag", "🥕", 2.29),
+    Product("oranges-lb", "Oranges", "produce", "per lb", "🍊", 1.49),
+    Product("strawberries-1lb", "Strawberries", "produce", "1 lb", "🍓", 4.99),
+    Product("peanut-butter-1kg", "Peanut Butter", "pantry", "1 kg", "🥜", 5.99),
 ]
 
 PRODUCTS_BY_ID = {p.id: p for p in PRODUCTS}
