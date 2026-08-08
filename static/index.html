@@ -45,8 +45,10 @@
     <!-- SINGLE ITEM -->
     <section id="tab-single" class="tab-panel">
       <div class="search-row">
-        <input id="productSearch" type="text" placeholder="Search: milk, eggs, chicken, rice…" autocomplete="off">
+        <input id="productSearch" type="text" placeholder="Search 360+ items: milk, salmon, detergent, dal, shampoo…" autocomplete="off">
       </div>
+      <div id="categoryFilter" class="cat-filter"></div>
+      <div id="chipCount" class="chip-count"></div>
       <div id="productChips" class="chips"></div>
       <div id="compareResult" class="result"></div>
     </section>
@@ -56,6 +58,10 @@
       <div class="basket-layout">
         <div class="basket-catalog">
           <h3 class="col-title">Add items</h3>
+          <div class="search-row">
+            <input id="basketSearch" type="text" placeholder="Search items to add…" autocomplete="off">
+          </div>
+          <div id="basketCategoryFilter" class="cat-filter"></div>
           <div id="basketCatalog" class="catalog"></div>
         </div>
         <aside class="basket-side">

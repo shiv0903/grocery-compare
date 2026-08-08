@@ -11,7 +11,12 @@ const state = {
   selectedProduct: null,
   basket: new Map(),          // product_id -> {product, qty}
   meta: null,
+  category: 'all',            // single-item filter
+  basketCategory: 'all',      // basket catalog filter
 };
+
+const CAP = 90;               // max chips/tiles shown before "refine" hint
+const catLabel = c => c === 'all' ? 'All' : c.replace('-', ' ');
 
 async function api(path, opts) {
   const res = await fetch(API + path, opts);
@@ -32,9 +37,36 @@ async function init() {
 
   const { products } = await api('/api/products');
   state.products = products;
+
+  const cats = (state.meta && state.meta.categories) || [];
+  buildCategoryButtons('#categoryFilter', cats, 'category', renderChips);
+  buildCategoryButtons('#basketCategoryFilter', cats, 'basketCategory', renderCatalog);
+
   renderChips();
   renderCatalog();
   $('#productSearch').addEventListener('input', renderChips);
+  $('#basketSearch').addEventListener('input', renderCatalog);
+}
+
+/* --------------------------------------------------------- category filter */
+function buildCategoryButtons(sel, cats, stateKey, onChange) {
+  const box = $(sel);
+  const all = ['all', ...cats];
+  box.innerHTML = all.map(c =>
+    `<button class="cat-btn ${state[stateKey] === c ? 'active' : ''}" data-cat="${c}">${catLabel(c)}</button>`
+  ).join('');
+  $$('.cat-btn', box).forEach(b => b.addEventListener('click', () => {
+    state[stateKey] = b.dataset.cat;
+    $$('.cat-btn', box).forEach(x => x.classList.toggle('active', x.dataset.cat === b.dataset.cat));
+    onChange();
+  }));
+}
+
+function filterProducts(query, category) {
+  const q = (query || '').toLowerCase().trim();
+  return state.products.filter(p =>
+    (category === 'all' || p.category === category) &&
+    (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)));
 }
 
 /* ------------------------------------------------------------ data banner */
@@ -72,14 +104,19 @@ function wirePostal() {
 
 /* ------------------------------------------------------------ single item */
 function renderChips() {
-  const q = ($('#productSearch').value || '').toLowerCase().trim();
-  const list = state.products.filter(p =>
-    !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+  const q = $('#productSearch').value;
+  const list = filterProducts(q, state.category);
+  const shown = list.slice(0, CAP);
   const box = $('#productChips');
-  box.innerHTML = list.map(p => `
+
+  $('#chipCount').textContent = list.length
+    ? `${list.length} item${list.length > 1 ? 's' : ''}${list.length > CAP ? ` — showing first ${CAP}, refine to see more` : ''}`
+    : '';
+
+  box.innerHTML = shown.map(p => `
     <button class="chip ${state.selectedProduct === p.id ? 'active' : ''}" data-id="${p.id}">
       <span>${p.icon}</span><span>${p.name}</span><span class="u">${p.unit}</span>
-    </button>`).join('') || `<div class="empty-hint">No products match "${q}".</div>`;
+    </button>`).join('') || `<div class="empty-hint">No products match your search.</div>`;
   $$('.chip', box).forEach(c => c.addEventListener('click', () => runCompare(c.dataset.id)));
 }
 
@@ -149,13 +186,16 @@ function renderCompare(d) {
 
 /* ----------------------------------------------------------------- basket */
 function renderCatalog() {
-  $('#basketCatalog').innerHTML = state.products.map(p => `
+  const q = $('#basketSearch') ? $('#basketSearch').value : '';
+  const list = filterProducts(q, state.basketCategory).slice(0, CAP);
+  const box = $('#basketCatalog');
+  box.innerHTML = list.map(p => `
     <div class="cat-item" data-id="${p.id}">
       <span class="ic">${p.icon}</span>
       <div><div class="nm">${p.name}</div><div class="un">${p.unit}</div></div>
       <span class="plus">＋</span>
-    </div>`).join('');
-  $$('.cat-item').forEach(el => el.addEventListener('click', () => addToBasket(el.dataset.id)));
+    </div>`).join('') || `<div class="empty-hint">No items match.</div>`;
+  $$('.cat-item', box).forEach(el => el.addEventListener('click', () => addToBasket(el.dataset.id)));
 }
 
 function addToBasket(id) {
